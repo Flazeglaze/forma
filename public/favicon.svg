@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="tile" x1="0.15" y1="0.1" x2="0.85" y2="0.9">
+      <stop offset="0" stop-color="#4F46E5"/>
+      <stop offset="0.56" stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#0891B2"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#0D1424"/>
+  <rect x="11" y="11" width="42" height="42" rx="12" fill="url(#tile)"/>
+  <rect x="11" y="11" width="42" height="42" rx="12" fill="url(#sheen)"/>
+  <rect x="11.75" y="11.75" width="40.5" height="40.5" rx="11.25" fill="none" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.5"/>
+  <g transform="translate(32 32) scale(1.12) translate(-16.6 -15.6)" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round">
+    <path d="M9 25V12a5 5 0 0 1 5-5h8"/>
+  </g>
+  <circle cx="38.7" cy="38.7" r="3.7" fill="#ffffff"/>
+</svg>

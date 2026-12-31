@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-31T00:00:00.000Z",
+  "title": "Design System: Forma — Midnight Glass",
+  "extensions": {
+    "colorMeta": {
+      "obsidian-0": { "role": "neutral", "displayName": "Obsidian Ground", "canonical": "#070B14", "tonalRamp": ["#070B14", "#0D1424", "#141D33", "#1E2A46", "#2B3A5C", "#415273", "#7C8BA6", "#DCE4F2"] },
+      "glass-surface": { "role": "neutral", "displayName": "Smoked Glass", "canonical": "rgba(17, 25, 40, 0.65)", "tonalRamp": ["#0B111C", "#111928", "#1A2438", "#27344C", "#394A66", "#596C88", "#98A9BF", "#E7EDF6"] },
+      "text-primary": { "role": "neutral", "displayName": "Chalk", "canonical": "#F8FAFC", "tonalRamp": ["#1B2433", "#2E3A4D", "#4A586F", "#6F7F97", "#9BA9BE", "#C6D0DE", "#E7ECF4", "#F8FAFC"] },
+      "text-secondary": { "role": "neutral", "displayName": "Cool Slate", "canonical": "#94A3B8", "tonalRamp": ["#18212F", "#283447", "#3D4B61", "#56667F", "#74859E", "#94A3B8", "#C0CBD9", "#E8EDF4"] },
+      "accent-indigo": { "role": "primary", "displayName": "Signal Indigo", "canonical": "#818CF8", "tonalRamp": ["#10173A", "#1D2A64", "#2E3E9A", "#4053CF", "#4F46E5", "#818CF8", "#B4BCFC", "#E4E7FF"] },
+      "accent-cyan": { "role": "primary", "displayName": "Coolant Cyan", "canonical": "#67E8F9", "tonalRamp": ["#06242C", "#0A3D4A", "#0E6074", "#0891B2", "#12B5D4", "#67E8F9", "#A9F2FB", "#E0FBFE"] },
+      "success": { "role": "tertiary", "displayName": "Mint", "canonical": "#34D399", "tonalRamp": ["#06251D", "#0A4032", "#0E634C", "#12916E", "#1DBB8D", "#34D399", "#9BEBCF", "#E0FAF2"] },
+      "danger": { "role": "tertiary", "displayName": "Coral", "canonical": "#FB7185", "tonalRamp": ["#2E0D15", "#511723", "#7C2334", "#A63349", "#D84861", "#FB7185", "#FDB5C0", "#FFE4E8"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Screen titles and the brand wordmark only." },
+      "heading": { "displayName": "Headline", "purpose": "Card headings that own a section." },
+      "title": { "displayName": "Title", "purpose": "List titles, exercise names, button text." },
+      "body": { "displayName": "Body", "purpose": "Supporting copy." },
+      "label": { "displayName": "Label", "purpose": "Field labels, badges, metadata." },
+      "metric": { "displayName": "Metric", "purpose": "KPI numbers and large counters with tabular numerals." },
+      "input": { "displayName": "Input", "purpose": "Editable fields at 16px to prevent mobile zoom." }
+    },
+    "shadows": [
+      { "name": "glass-ambient", "value": "0 18px 40px -20px rgba(2, 6, 18, 0.9), 0 2px 10px rgba(2, 6, 18, 0.35)", "purpose": "All Level 1 glass cards." },
+      { "name": "action-glow", "value": "0 14px 34px -14px rgba(79, 70, 229, 0.65)", "purpose": "Primary buttons and the Start Today's Workout CTA." },
+      { "name": "dock-lift", "value": "0 -10px 36px -16px rgba(2, 6, 18, 0.9)", "purpose": "Fixed bottom navigation and overlays." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.2, 0.7, 0.2, 1)", "purpose": "Tab cross-fade, sheet entrance, bar growth." },
+      { "name": "ease-standard", "value": "cubic-bezier(0.4, 0, 0.2, 1)", "purpose": "Hover, focus and control transitions." }
+    ],
+    "breakpoints": [
+      { "name": "mobile-max", "value": "767px" },
+      { "name": "tablet", "value": "768px" },
+      { "name": "desktop", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary task action: start, finish, save.",
+      "html": "<button class=\"ds-btn-primary\">Save routine</button>",
+      "css": ".ds-btn-primary { height: 48px; padding: 0 16px; border: 1px solid rgba(255,255,255,0.18); border-radius: 12px; background: linear-gradient(135deg,#4F46E5,#2563EB 55%,#0891B2); color: #F8FAFC; font-family: Manrope, system-ui, sans-serif; font-size: 14px; font-weight: 700; box-shadow: 0 14px 34px -14px rgba(79,70,229,0.65), inset 0 1px 0 rgba(255,255,255,0.22); transition: transform 0.18s cubic-bezier(0.2,0.7,0.2,1); } .ds-btn-primary:hover { transform: translateY(-1px); } .ds-btn-primary:active { transform: scale(0.985); } .ds-btn-primary:focus-visible { outline: 2px solid #67E8F9; outline-offset: 2px; }"
+    },
+    {
+      "name": "Level 1 Glass Card",
+      "kind": "card",
+      "refersTo": "glass-card",
+      "description": "Blurred section pane with glossy sheen and specular rim.",
+      "html": "<section class=\"ds-glass\"><strong>Today's session</strong><p>Push · 5 exercises</p></section>",
+      "css": ".ds-glass { position: relative; padding: 18px; border-radius: 16px; background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.015) 34%, rgba(255,255,255,0) 60%), rgba(17,25,40,0.65); backdrop-filter: blur(14px) saturate(130%); -webkit-backdrop-filter: blur(14px) saturate(130%); box-shadow: 0 18px 40px -20px rgba(2,6,18,0.9), 0 2px 10px rgba(2,6,18,0.35); color: #F8FAFC; font-family: Manrope, system-ui, sans-serif; overflow: hidden; } .ds-glass::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: linear-gradient(135deg, rgba(255,255,255,0.16), rgba(255,255,255,0.05)); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; } .ds-glass strong { display: block; font-size: 15px; margin-bottom: 4px; } .ds-glass p { margin: 0; font-size: 13px; color: #94A3B8; }"
+    },
+    {
+      "name": "Level 2 Inner Surface",
+      "kind": "custom",
+      "refersTo": "inner-surface",
+      "description": "Non-blurred data surface for sets, rows and list items.",
+      "html": "<div class=\"ds-inner\"><span>Set 1</span><strong>80 kg × 8</strong></div>",
+      "css": ".ds-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; background: rgba(255,255,255,0.04); color: #F8FAFC; font-family: Manrope, system-ui, sans-serif; font-size: 14px; font-variant-numeric: tabular-nums; } .ds-inner span { color: #94A3B8; font-size: 12px; font-weight: 600; }"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Flat 16px field for crisp entry on dark glass.",
+      "html": "<input class=\"ds-input\" placeholder=\"e.g. 10\" />",
+      "css": ".ds-input { width: 100%; height: 44px; padding: 0 12px; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; background: rgba(255,255,255,0.04); color: #F8FAFC; font-family: Manrope, system-ui, sans-serif; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; outline: none; } .ds-input::placeholder { color: #94A3B8; } .ds-input:focus-visible { border-color: #818CF8; box-shadow: 0 0 0 3px rgba(129,140,248,0.24); }"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Pill filter or muscle tag.",
+      "html": "<button class=\"ds-chip is-active\">Chest</button>",
+      "css": ".ds-chip { height: 34px; padding: 0 12px; border: 1px solid rgba(255,255,255,0.08); border-radius: 999px; background: rgba(255,255,255,0.04); color: #94A3B8; font-family: Manrope, system-ui, sans-serif; font-size: 12px; font-weight: 600; } .ds-chip.is-active { background: rgba(129,140,248,0.18); border-color: rgba(129,140,248,0.45); color: #C7D2FE; } .ds-chip:focus-visible { outline: 2px solid #67E8F9; outline-offset: 2px; }"
+    },
+    {
+      "name": "Bottom Navigation",
+      "kind": "nav",
+      "refersTo": "bottom-nav",
+      "description": "Frosted three-tab dock.",
+      "html": "<nav class=\"ds-nav\"><span class=\"is-active\">Dashboard</span><span>Workout Log</span><span>Planner</span></nav>",
+      "css": ".ds-nav { display: flex; gap: 4px; padding: 8px; height: 68px; border-radius: 16px; background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.01)), rgba(17,25,40,0.65); backdrop-filter: blur(14px) saturate(130%); -webkit-backdrop-filter: blur(14px) saturate(130%); border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 -10px 36px -16px rgba(2,6,18,0.9); color: #94A3B8; font-family: Manrope, system-ui, sans-serif; font-size: 11px; font-weight: 600; } .ds-nav span { flex: 1; display: flex; align-items: center; justify-content: center; border-radius: 12px; } .ds-nav .is-active { background: rgba(129,140,248,0.16); color: #C7D2FE; }"
+    },
+    {
+      "name": "Wheel Picker",
+      "kind": "custom",
+      "refersTo": "wheel-picker",
+      "description": "Drum roller in a compact frosted sheet: 220px scroller, 44px snap rows, glass selection band, fade masks. The sheet alone carries 14px blur.",
+      "html": "<div class=\"ds-wheel\"><div class=\"ds-wheel-band\"></div><div class=\"ds-wheel-scroller\"><div class=\"ds-wheel-item\">59.5 kg</div><div class=\"ds-wheel-item is-active\">60 kg</div><div class=\"ds-wheel-item\">60.5 kg</div></div></div>",
+      "css": ".ds-wheel { position: relative; width: 280px; height: 220px; } .ds-wheel-band { position: absolute; top: 50%; left: 0; right: 0; height: 44px; transform: translateY(-50%); border: 1px solid rgba(255,255,255,0.16); border-radius: 12px; background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.02)), rgba(17,25,40,0.5); box-shadow: inset 0 1px 0 rgba(255,255,255,0.24); } .ds-wheel-scroller { position: relative; height: 100%; padding: 88px 0; overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none; mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%); } .ds-wheel-item { display: flex; align-items: center; justify-content: center; height: 44px; scroll-snap-align: center; color: #94A3B8; font-family: Manrope, system-ui, sans-serif; font-size: 17px; font-weight: 600; opacity: 0.5; font-variant-numeric: tabular-nums; } .ds-wheel-item.is-active { color: #F8FAFC; font-weight: 800; opacity: 1; transform: scale(1.16); }"
+    },
+    {
+      "name": "Set Tag Pill and PR Badge",
+      "kind": "chip",
+      "refersTo": "tag-pill",
+      "description": "Set tag pill (28px) inside a 44px hit area plus mint PR badges (26px).",
+      "html": "<span class=\"ds-tag\">Working</span><span class=\"ds-pr\">Weight PR</span>",
+      "css": ".ds-tag { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 11px; border: 1px solid rgba(129,140,248,0.36); border-radius: 999px; background: rgba(129,140,248,0.14); color: #C7D2FE; font-family: Manrope, system-ui, sans-serif; font-size: 11px; font-weight: 700; } .ds-pr { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 9px; border: 1px solid rgba(52,211,153,0.36); border-radius: 999px; background: rgba(52,211,153,0.13); color: #6EE7B7; font-family: Manrope, system-ui, sans-serif; font-size: 10.5px; font-weight: 700; }"
+    },
+    {
+      "name": "Workout Summary Modal",
+      "kind": "card",
+      "refersTo": "summary-modal",
+      "description": "Centered 420px glass dialog with medal, 2x2 stat tiles and PR list.",
+      "html": "<div class=\"ds-summary\"><strong>Workout complete</strong><p>Push Day · 31 Dec</p><div class=\"ds-summary-stats\"><span>Volume 1,728 kg</span><span>PRs hit 2</span></div></div>",
+      "css": ".ds-summary { width: 420px; max-width: 100%; padding: 22px; border-radius: 16px; background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02) 30%, rgba(255,255,255,0) 62%), rgba(13,20,36,0.93); backdrop-filter: blur(14px) saturate(130%); -webkit-backdrop-filter: blur(14px) saturate(130%); box-shadow: 0 30px 70px -16px rgba(2,6,18,0.95); color: #F8FAFC; font-family: Manrope, system-ui, sans-serif; } .ds-summary strong { display: block; font-size: 20px; } .ds-summary p { margin: 4px 0 12px; font-size: 12.5px; color: #94A3B8; } .ds-summary-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 13px; font-weight: 700; } .ds-summary-stats span { padding: 11px 12px; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; background: rgba(255,255,255,0.04); font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Save Status Chip",
+      "kind": "chip",
+      "refersTo": "save-chip",
+      "description": "Non-interactive header pill: Saved offline (mint) or Not saved (coral). Not a touch target.",
+      "html": "<span class=\"save-chip is-saved\" role=\"status\">Saved offline</span>",
+      "css": ".save-chip { display: inline-flex; align-items: center; gap: 5px; min-height: 30px; padding: 0 10px; border: 1px solid rgba(255,255,255,0.08); border-radius: 999px; background: rgba(255,255,255,0.04); color: #94A3B8; font-family: Manrope, system-ui, sans-serif; font-size: 10.5px; font-weight: 600; white-space: nowrap; } .save-chip.is-saved { border-color: rgba(52,211,153,0.26); background: rgba(52,211,153,0.08); color: #6EE7B7; } .save-chip.is-error { border-color: rgba(251,113,133,0.42); background: rgba(251,113,133,0.12); color: #FDA4AF; }"
+    },
+    {
+      "name": "Data & Backup Card",
+      "kind": "card",
+      "refersTo": "glass-card",
+      "description": "Level 1 glass card with a counts line, save-failure alert and Export Backup, Import Backup and Clear Data actions.",
+      "html": "<section class=\"ds-data\"><h2>Data &amp; backup</h2><p>3 workouts · 2 routines · 4 PRs saved on this device</p><div class=\"ds-data-actions\"><button>Export Backup</button><button>Import Backup</button><button>Clear Data</button></div></section>",
+      "css": ".ds-data { display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: 16px; background: rgba(17,25,40,0.65); border: 1px solid rgba(255,255,255,0.1); color: #F8FAFC; font-family: Manrope, system-ui, sans-serif; } .ds-data p { margin: 0; font-size: 11.5px; font-weight: 600; color: #94A3B8; } .ds-data-actions { display: grid; gap: 8px; } .ds-data-actions button { min-height: 44px; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; background: rgba(255,255,255,0.04); color: #F8FAFC; font-size: 13px; font-weight: 600; } .ds-data-actions button:last-child { border-color: rgba(251,113,133,0.28); color: #FDA4AF; } @media (min-width: 768px) { .ds-data-actions { grid-template-columns: repeat(3, 164px); } }"
+    },
+    {
+      "name": "Backup Preview and Clear Confirmation Sheets",
+      "kind": "custom",
+      "refersTo": "summary-modal",
+      "description": "Compact glass sheets on the shared Sheet: import preview with native radio rows and a danger confirm, plus the Clear all data confirmation.",
+      "html": "<label class=\"ds-import-option is-replace is-active\"><input type=\"radio\" checked /><strong>Replace all data</strong><span>Delete this device’s data and restore the backup exactly.</span></label><button class=\"ds-btn-danger\">Replace all data</button>",
+      "css": ".ds-import-option { display: flex; align-items: flex-start; gap: 10px; min-height: 56px; padding: 11px 12px; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; background: rgba(255,255,255,0.04); color: #F8FAFC; font-family: Manrope, system-ui, sans-serif; touch-action: manipulation; } .ds-import-option.is-replace.is-active { border-color: rgba(251,113,133,0.4); background: rgba(251,113,133,0.09); } .ds-import-option input { width: 18px; height: 18px; accent-color: #FB7185; } .ds-import-option strong { display: block; font-size: 13px; } .ds-import-option span { font-size: 11.5px; color: #94A3B8; } .ds-btn-danger { height: 46px; padding: 0 16px; border: 1px solid rgba(251,113,133,0.45); border-radius: 12px; background: linear-gradient(180deg, rgba(251,113,133,0.32), rgba(190,42,66,0.38)); color: #FFF1F2; font-family: Manrope, system-ui, sans-serif; font-weight: 700; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Midnight Glass Gym",
+    "overview": "Forma keeps the focused training truth of the old light dashboard and moves it into a dark gym at night. The surface is deep obsidian glass with a cool indigo and cyan light source behind it. Cards are thick panes with a bright top-left rim and a soft top-down sheen. Numbers and controls sit on flat inner surfaces so they stay crisp over the glass. The app is mobile-first and built for one hand at the rack or on the bench.",
+    "keyCharacteristics": [
+      "Deep obsidian ground with two low-opacity glow orbs (indigo, cyan) at about 12%.",
+      "Two depth levels: blurred glass panes for sections, flat inner surfaces for data and inputs.",
+      "Off-white tabular numbers, cool slate secondary text, indigo-to-cyan action color.",
+      "Mobile-first single column; desktop widens into a calm two-column grid, not a different product.",
+      "Display voice stays in screen titles; all data, labels and buttons use Manrope."
+    ],
+    "rules": [
+      { "name": "The Two Depth Levels Rule", "body": "A surface is either blurred glass (Level 1) or flat inner material (Level 2). Never blur an input, set row, list row or badge, and never nest a Level 1 card inside another Level 1 card.", "section": "elevation" },
+      { "name": "The 12% Glow Rule", "body": "Background orbs stay at about 12% opacity. Glow supports depth; it never competes with numbers or adds a third accent.", "section": "colors" },
+      { "name": "The Data Is Manrope Rule", "body": "Display condensed type is for screen titles and the wordmark only. Every number, unit, input, table cell and button label is Manrope with tabular numerals.", "section": "typography" },
+      { "name": "The Glass Keeps Its Edge Rule", "body": "Every blurred pane carries both the sheen and the rim; remove either one and it stops being glass, so it becomes a plain panel instead. Primary actions may add action glow; inner surfaces never carry shadow.", "section": "elevation" },
+      { "name": "The 14px Blur Cap Rule", "body": "backdrop-filter blur stays at 14px or less on every surface: glass cards, the CTA, the bottom nav, sheets, the rest timer and the toast. Higher values cost scroll frames on mobile browsers.", "section": "elevation" },
+      { "name": "The KPI Specular Rule", "body": "Primary KPI cards carry the top-edge specular line and soft top bloom built from specular-top. The bloom sits behind the text and never pushes label or note contrast below 4.5:1.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep Level 1 glass and Level 2 inner surfaces strictly separate: blur only Level 1 panes, nav, sheets and overlays.",
+      "Do use font-variant-numeric: tabular-nums and tnum on every number, input and set row.",
+      "Do maintain at least 4.5:1 contrast for body and placeholder text on the darkest and lightest glass states.",
+      "Do keep touch targets at 44px or more and prevent horizontal overflow at 375px.",
+      "Do cap backdrop-filter blur at 14px on every surface, including the nav, sheets, timer and toast.",
+      "Do give primary KPI cards the glossy top-edge specular highlight.",
+      "Do persist routines, schedule assignments, custom exercises, active session sets and completed workouts to forma-fitness-state-v1.",
+      "Do honor prefers-reduced-motion and keep animation to transform and opacity around 150-250ms.",
+      "Do store weight in kilograms and convert only for display and entry through weightUnit (kg or lbs) on the 0.5 kg / 2.5 lbs grid.",
+      "Do keep warm-up sets out of PR detection and re-evaluate PR badges as soon as a tag changes.",
+      "Do keep all app data under the single versioned key forma-fitness-state-v1 and save on every change; on failure show the Not saved chip, the Data & backup alert with its fix, and a beforeunload warning.",
+      "Do copy unreadable stored data to forma-fitness-state-v1.unreadable and start from a clean empty state instead of overwriting it.",
+      "Do validate every backup before preview, show workout, routine, PR and custom exercise counts, require an explicit Merge with current data or Replace all data choice, and confirm Clear Data with counts and a cannot-be-undone note.",
+      "Do keep base './' in Vite and relative ./ paths for favicon, manifest and icons, with the PWA manifest and viewport meta matching the obsidian theme."
+    ],
+    "donts": [
+      "Don't use Barlow Condensed for data, buttons, inputs or labels.",
+      "Don't blur inputs, set rows, list rows or badges; blur belongs to Level 1 only.",
+      "Don't add a third accent color or raise background glow above about 12% opacity.",
+      "Don't use gradient text, colored side-stripe borders, hard offset shadows, or nested glass cards.",
+      "Don't put kicker/eyebrow labels above headings; headings carry their own weight.",
+      "Don't claim data is saved while saveStatus is failing, and don't clear or replace data without the confirmation or preview sheet.",
+      "Don't depend on hover for any action; every action works by touch and keyboard."
+    ]
+  }
+}
