@@ -29,6 +29,7 @@ import {
   type BackupData,
 } from './lib/backup';
 import { formatShortDate, todayIso, weekdayShort } from './lib/date';
+import { useAppUpdate } from './lib/appUpdate';
 import { applyWorkoutToDaily } from './lib/metrics';
 import {
   WEEKDAYS,
@@ -44,6 +45,7 @@ import { BottomNav } from './components/BottomNav';
 import { DashboardView } from './components/DashboardView';
 import { PlannerView } from './components/PlannerView';
 import { SaveStatusChip } from './components/SaveStatusChip';
+import { UpdateNotice } from './components/UpdateNotice';
 import { WorkoutLogView } from './components/WorkoutLogView';
 import { WorkoutSummaryModal } from './components/WorkoutSummaryModal';
 
@@ -84,6 +86,7 @@ export default function App() {
   const [tab, setTab] = useState<TabId>('dashboard');
   const [toast, setToast] = useState<ToastMessage | null>(null);
   const [summary, setSummary] = useState<WorkoutSummary | null>(null);
+  const { updateReady, applying: updateApplying, applyUpdate } = useAppUpdate();
   const today = todayIso();
 
   useEffect(() => {
@@ -434,23 +437,28 @@ export default function App() {
         onClose={() => setSummary(null)}
       />
 
-      {toast && (
-        <div className="toast" role="status" aria-live="polite" key={toast.id}>
-          <span className="toast-icon" aria-hidden="true">
-            <Check size={15} strokeWidth={2.8} />
-          </span>
-          <div className="toast-copy">
-            <strong>{toast.title}</strong>
-            {toast.detail && <p>{toast.detail}</p>}
-          </div>
-          <button
-            type="button"
-            className="toast-close"
-            onClick={() => setToast(null)}
-            aria-label="Dismiss notification"
-          >
-            <X size={15} aria-hidden="true" />
-          </button>
+      {(updateReady || toast) && (
+        <div className="notice-stack">
+          {updateReady && <UpdateNotice applying={updateApplying} onReload={applyUpdate} />}
+          {toast && (
+            <div className="toast" role="status" aria-live="polite" key={toast.id}>
+              <span className="toast-icon" aria-hidden="true">
+                <Check size={15} strokeWidth={2.8} />
+              </span>
+              <div className="toast-copy">
+                <strong>{toast.title}</strong>
+                {toast.detail && <p>{toast.detail}</p>}
+              </div>
+              <button
+                type="button"
+                className="toast-close"
+                onClick={() => setToast(null)}
+                aria-label="Dismiss notification"
+              >
+                <X size={15} aria-hidden="true" />
+              </button>
+            </div>
+          )}
         </div>
       )}
     </div>

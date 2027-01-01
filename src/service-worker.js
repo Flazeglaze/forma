@@ -5,10 +5,12 @@
  * Every URL is relative to the registration scope, so the cache works from a
  * GitHub Pages project subfolder (/forma/) or from a domain root (/).
  *
- * The worker never skips the wait. A new version installs while the old one
- * is still in charge, then activates after every tab and window of the old
- * version closes. Open pages stay on one build, and the old cache is kept
- * until no page needs it.
+ * The worker never skips the wait on its own. A new version installs while
+ * the old one is still in charge and waits. The app shows a notice when an
+ * update is waiting; a tap on that notice sends SKIP_WAITING, the new worker
+ * takes over, and the page reloads. Without a tap, the new worker activates
+ * after every tab and window of the old version closes. Open pages stay on
+ * one build, and the old cache is kept until no page needs it.
  */
 const CACHE_PREFIX = 'forma-shell-';
 const CACHE_NAME = `${CACHE_PREFIX}__FORMA_SW_VERSION__`;
@@ -31,6 +33,14 @@ self.addEventListener('install', (event) => {
       ),
     ),
   );
+});
+
+// Only the update notice in the app sends this message, after the user taps
+// it. The page reloads on controllerchange, once the new worker is in charge.
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener('activate', (event) => {

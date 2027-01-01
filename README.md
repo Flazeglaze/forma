@@ -19,8 +19,8 @@ The app deploys from the `main` branch with GitHub Actions (`.github/workflows/d
 
 To get a new version on your phone:
 
-1. Open the app online once. The new version downloads in the background.
-2. Close all Forma tabs and windows.
-3. Open the app again. The new version starts.
+1. Open the app online. The new version downloads in the background.
+2. When the **New version ready** notice appears, tap it. The app reloads with the new version.
+3. If no notice appears, close all Forma tabs and open the app again. The new version then starts.
 
 If the network drops while the new version downloads, open the app online again later. The update then finishes on a later try.

@@ -13,15 +13,3 @@ createRoot(document.getElementById('root')!).render(
     <App />
   </StrictMode>,
 );
-
-// Register the offline shell only in production builds. The URL is relative
-// to the document so the worker and its scope follow the deploy folder.
-if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker
-      .register(new URL('./sw.js', document.baseURI).href)
-      .catch(() => {
-        // The offline shell is optional; the app still loads online.
-      });
-  });
-}
