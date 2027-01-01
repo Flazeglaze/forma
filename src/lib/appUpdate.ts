@@ -50,13 +50,33 @@ export function useAppUpdate() {
         });
     };
 
+    const checkForUpdate = () => {
+      if (!registration) return;
+      registration
+        .update()
+        .then((reg) => {
+          if (!cancelled && reg.waiting) setUpdateReady(true);
+        })
+        .catch(() => {
+          // Offline or the check failed; the next try checks again.
+        });
+    };
+
+    // Phone browsers keep an installed app alive in the background. Check
+    // again on return, so a waiting update can show up without a reopen.
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'visible') checkForUpdate();
+    };
+
     container.addEventListener('controllerchange', onControllerChange);
+    document.addEventListener('visibilitychange', onVisibilityChange);
     if (document.readyState === 'complete') register();
     else window.addEventListener('load', register, { once: true });
 
     return () => {
       cancelled = true;
       container.removeEventListener('controllerchange', onControllerChange);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
       window.removeEventListener('load', register);
       registration?.removeEventListener('updatefound', onUpdateFound);
     };
