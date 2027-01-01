@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 const UPDATE_MESSAGE = 'SKIP_WAITING';
+const UPDATE_CHECK_MS = 30 * 60 * 1000;
 
 /**
  * Registers the offline shell worker in production builds and reports when a
@@ -68,6 +69,12 @@ export function useAppUpdate() {
       if (document.visibilityState === 'visible') checkForUpdate();
     };
 
+    // A long session that never leaves the foreground also needs checks, so
+    // run one on a timer. Hidden pages skip it and check on return instead.
+    const updateTimer = window.setInterval(() => {
+      if (document.visibilityState === 'visible') checkForUpdate();
+    }, UPDATE_CHECK_MS);
+
     container.addEventListener('controllerchange', onControllerChange);
     document.addEventListener('visibilitychange', onVisibilityChange);
     if (document.readyState === 'complete') register();
@@ -75,6 +82,7 @@ export function useAppUpdate() {
 
     return () => {
       cancelled = true;
+      window.clearInterval(updateTimer);
       container.removeEventListener('controllerchange', onControllerChange);
       document.removeEventListener('visibilitychange', onVisibilityChange);
       window.removeEventListener('load', register);
